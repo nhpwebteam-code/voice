@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+@theme inline {
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-ink);
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* Crimson range slider styling for the reader seek bar */
+.reader-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.reader-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(184, 13, 40, 0.45);
+  transition: transform 150ms ease;
+}
+
+.reader-seek::-webkit-slider-thumb:hover,
+.reader-seek:active::-webkit-slider-thumb {
+  transform: scale(1.16);
+}
+
+.reader-seek::-moz-range-thumb {
+  width: 17px;
+  height: 17px;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(184, 13, 40, 0.45);
+  transition: transform 150ms ease;
+}
+
+.reader-seek::-moz-range-thumb:hover,
+.reader-seek:active::-moz-range-thumb {
+  transform: scale(1.16);
+}
+
+.reader-seek:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+@keyframes page-turn-in {
+  from {
+    opacity: 0.78;
+    transform: translateX(16px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-page-turn {
+  animation: page-turn-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-page-turn,
+  .waveform-bar,
+  .animate-record-pulse {
+    animation: none !important;
+  }
+
+  .btn-brand,
+  .btn-secondary {
+    transition: none !important;
+  }
+
+  .btn-brand:hover:not(:disabled),
+  .btn-secondary:hover:not(:disabled) {
+    transform: none !important;
+  }
+}
